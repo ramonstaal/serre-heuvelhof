@@ -835,12 +835,16 @@ def blad_vergelijk():
     for i,v in enumerate((18,19,20,21)):
         delen=runpy.run_path(str(HERE/f'maak_interieur_v{v}.py'))['o']
         plan=''.join(e for e in delen if 'x="16.00"' not in e and 'y="279.00"' not in e and '>VOOR' not in e and '>ACHTER' not in e)     # zonder kop, voetteksten en zijaanduiding
-        oy=12+i*62.5
-        o+=f'<g transform="translate({24-32*.42:.1f},{oy-46*.42:.1f}) scale(.42)">{plan}</g>'
-        o+=text(200,oy+17,f'VERSIE {v}',5,'start',700)
-        o+=''.join(text(200,oy+27+k*6.2,f'&#8226; {t}',3.6,'start') for k,t in enumerate(punten[v]))
-        if i: o+=line(12,oy-.5,408,oy-.5,.2,'#999')
-    return o
+        top=4+i*106
+        o+=text(8,top+8,f'VERSIE {v}',5,'start',700)
+        o+=''.join(text(8+(k%2)*104,top+99.5+(k//2)*4.5,f'&#8226; {t}',3.1,'start') for k,t in enumerate(punten[v]))
+        o+=f'<g transform="translate({8-34*.57:.1f},{top+11-46*.57:.1f}) scale(.57)">{plan}</g>'
+        if i: o+=line(8,top,212,top,.2,'#999')
+    # eigen smal en hoog blad, zodat de plattegronden de volle breedte krijgen
+    o+=(line(4,430,216,430,.5) + text(8,438,'Overkapping achtertuin &#8212; Heuvelhof 27 &#8212; versie 21',4.5,'start',700)
+        + text(8,444,'Vergelijking inrichting 18 t/m 21  |  26-12-2026  |  indicatief',3,'start') + text(212,441,'Blad 13/13',4,'end',700))
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 220 450">'
+            f'<rect x="4" y="2" width="212" height="446" fill="none" stroke="{INK}" stroke-width=".5"/>{o}</svg>')
 
 def sheet(nr, title, scale, body):
     frame = f'<rect x="8" y="8" width="404" height="281" fill="none" stroke="{INK}" stroke-width=".5"/>'
@@ -903,7 +907,7 @@ pages=[sheet(1,'Overzicht en materiaal','n.v.t.',s1), sheet(2,'Aanzichten','1:35
        sheet(11,'Achterwand','1:40',blad_achter()),
        # inrichting uit het losse script, zonder eigen voetregel
        sheet(12,'Inrichting (indicatief)','1:30',''.join(e for e in runpy.run_path(str(HERE/'maak_interieur_v21.py'))['o'] if 'y="279.00"' not in e)),
-       sheet(13,'Vergelijking inrichting 18 t/m 21','ca. 1:71',blad_vergelijk())]
+       blad_vergelijk()]
 html=('<!doctype html><meta charset="utf-8"><style>@page{size:420mm 297mm;margin:0}html,body{margin:0;padding:0}'
       'svg{display:block;font-family:Helvetica,Arial,sans-serif;break-after:page}</style>'+''.join(pages))
 (HERE/'overkapping_ontwerp_v21.html').write_text(html)

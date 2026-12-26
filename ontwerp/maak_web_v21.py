@@ -39,7 +39,7 @@ let set='tek', nr=0, zoom=false;
 function passen(){{
   const v=vellen[set][nr], el=v.firstElementChild;
   const b=doek.clientWidth-24, h=doek.clientHeight-24;
-  if(set==='tek'){{ let w=Math.min(b,h*420/297); if(zoom) w=Math.max(b,w)*2; el.style.width=w+'px'; el.style.height=w*297/420+'px'; }}
+  if(set==='tek'){{ const vb=el.viewBox.baseVal, r=vb.width/vb.height; let w=r<1?Math.min(b,1100):Math.min(b,h*r); if(zoom) w=Math.max(b,w)*(r<1?1.6:2); el.style.width=w+'px'; el.style.height=w/r+'px'; }}
   else {{ el.style.zoom=1; const pw=el.offsetWidth, ph=el.offsetHeight; let s=Math.min(b/pw,h/ph); if(zoom) s=Math.max(b/pw,s)*2; el.style.zoom=s; }}
 }}
 function toon(s,n){{
