@@ -824,19 +824,21 @@ def blad_achter():
 
 def blad_vergelijk():
     o=''
-    punten={19:['Eettafel links tegen de schuurwand.','Kookeiland 180 &#215; 100 cm met 3 barkrukken.',
+    punten={18:['Eettafel in het midden, met lange bank en 3 stoelen.','Aanrecht langs de schuurwand met gasstel in de hoek.',
+                'Deur (80 cm) van het terras naar de schuur.','Loungebank 2,5 &#215; 2,5 m rechtsachter.'],
+            19:['Eettafel links tegen de schuurwand.','Kookeiland 180 &#215; 100 cm met 3 barkrukken.',
                 'Geen deur; pelletkachel in de voorhoek.','Loungebank 15 cm verder naar rechts.'],
             20:['Eettafel tegen het kookeiland aan.','Kookeiland 180 &#215; 80 cm, werkkant aan de bankzijde.',
                 'Geen barkrukken.','Pelletkachel linksachter in de hoek.'],
             21:['Geen keukenblok.','Eettafel 80 cm dichter bij de loungebank.',
                 'Pelletkachel linksachter, nu 90 cm vrij tot de tafel.','Geen deur naar de schuur.']}
-    for i,v in enumerate((19,20,21)):
+    for i,v in enumerate((18,19,20,21)):
         delen=runpy.run_path(str(HERE/f'maak_interieur_v{v}.py'))['o']
         plan=''.join(e for e in delen if 'x="16.00"' not in e and 'y="279.00"' not in e and '>VOOR' not in e and '>ACHTER' not in e)     # zonder kop, voetteksten en zijaanduiding
-        oy=12+i*83.5
-        o+=f'<g transform="translate({14-32*.535:.1f},{oy-36*.535:.1f}) scale(.535)">{plan}</g>'
-        o+=text(222,oy+22,f'VERSIE {v}',5,'start',700)
-        o+=''.join(text(222,oy+33+k*7,f'&#8226; {t}',3.6,'start') for k,t in enumerate(punten[v]))
+        oy=12+i*62.5
+        o+=f'<g transform="translate({24-32*.42:.1f},{oy-46*.42:.1f}) scale(.42)">{plan}</g>'
+        o+=text(200,oy+17,f'VERSIE {v}',5,'start',700)
+        o+=''.join(text(200,oy+27+k*6.2,f'&#8226; {t}',3.6,'start') for k,t in enumerate(punten[v]))
         if i: o+=line(12,oy-.5,408,oy-.5,.2,'#999')
     return o
 
@@ -901,7 +903,7 @@ pages=[sheet(1,'Overzicht en materiaal','n.v.t.',s1), sheet(2,'Aanzichten','1:35
        sheet(11,'Achterwand','1:40',blad_achter()),
        # inrichting uit het losse script, zonder eigen voetregel
        sheet(12,'Inrichting (indicatief)','1:30',''.join(e for e in runpy.run_path(str(HERE/'maak_interieur_v21.py'))['o'] if 'y="279.00"' not in e)),
-       sheet(13,'Vergelijking inrichting 19, 20 en 21','ca. 1:56',blad_vergelijk())]
+       sheet(13,'Vergelijking inrichting 18 t/m 21','ca. 1:71',blad_vergelijk())]
 html=('<!doctype html><meta charset="utf-8"><style>@page{size:420mm 297mm;margin:0}html,body{margin:0;padding:0}'
       'svg{display:block;font-family:Helvetica,Arial,sans-serif;break-after:page}</style>'+''.join(pages))
 (HERE/'overkapping_ontwerp_v21.html').write_text(html)

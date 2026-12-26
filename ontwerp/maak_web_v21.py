@@ -10,7 +10,7 @@ bladen = [re.sub(r'\swidth="420mm" height="297mm"', '', b, count=1) for b in bla
 
 css = ''; paginas = []   # werktekening v20 volgt na de keuze voor de voorligger
 
-namen_t = ['Overzicht en materiaal', 'Aanzichten', 'Plattegronden', 'Detail dakrand', 'Linkerwand', 'Schoren en windverband', 'Schuur: wanden', 'Schuur: plattegrond en deuren', 'Vloer en vloerverwarming', 'Schuifpui', 'Achterwand', 'Inrichting', 'Vergelijking 19 / 20 / 21']
+namen_t = ['Overzicht en materiaal', 'Aanzichten', 'Plattegronden', 'Detail dakrand', 'Linkerwand', 'Schoren en windverband', 'Schuur: wanden', 'Schuur: plattegrond en deuren', 'Vloer en vloerverwarming', 'Schuifpui', 'Achterwand', 'Inrichting', 'Vergelijking 18 t/m 21']
 namen_h = []
 
 vellen = ''.join(f'<section class="wb-vel wb-tek" data-set="tek">{b}</section>' for b in bladen)
